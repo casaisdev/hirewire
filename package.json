@@ -23,7 +23,7 @@
     "@tetsuo-ai/store-core": "^0.6.0",
     "caniuse-lite": "^1.0.30001797",
     "client-only": "^0.0.1",
-    "next": "15.5.19",
+    "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "scheduler": "^0.26.0",
