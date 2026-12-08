@@ -5,7 +5,7 @@
  * as a static file of this store, and pin it with set_task_job_spec so the
  * task becomes claimable by workers.
  *
- * Run:  node scripts/activate-task.mjs <path-to-burner-keypair.json>
+ * Run:  AGENC_RPC_URL=<mainnet-rpc-url> node scripts/activate-task.mjs <path-to-burner-keypair.json>
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createKeyPairSignerFromBytes } from "@solana/kit";
@@ -14,8 +14,11 @@ import {
   values,
 } from "@tetsuo-ai/marketplace-sdk";
 
-const RPC_URL =
-  "https://mainnet.helius-rpc.com/?api-key=187af9f1-7ece-4893-8687-e4b06e7d6ea3";
+const RPC_URL = process.env.AGENC_RPC_URL;
+if (!RPC_URL) {
+  console.error("AGENC_RPC_URL is not set (mainnet RPC URL, e.g. Helius).");
+  process.exit(1);
+}
 const TASK = "4uvNjBVPduegpGXHMGnBEDSKD5s47SMXnc7AuE1jatBe";
 const LISTING = "7dvA6Q97SSSJPtx7jwE3xP8wXpUNmaVfzhJwwJvQmjV4";
 const STORE = "https://hirewire-mu.vercel.app";

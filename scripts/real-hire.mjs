@@ -8,7 +8,7 @@
  *                                   route (hirewire-mu.vercel.app)
  *   set_task_job_spec            -> pins the attested spec; task claimable
  *
- * Run:  node scripts/real-hire.mjs <path-to-burner-keypair.json>
+ * Run:  AGENC_RPC_URL=<mainnet-rpc-url> node scripts/real-hire.mjs <path-to-burner-keypair.json>
  * The keypair is a throwaway funded with pocket SOL; never a personal key.
  */
 import { readFileSync } from "node:fs";
@@ -23,8 +23,11 @@ import {
   fetchMaybeServiceListing,
 } from "@tetsuo-ai/marketplace-sdk";
 
-const RPC_URL =
-  "https://mainnet.helius-rpc.com/?api-key=187af9f1-7ece-4893-8687-e4b06e7d6ea3";
+const RPC_URL = process.env.AGENC_RPC_URL;
+if (!RPC_URL) {
+  console.error("AGENC_RPC_URL is not set (mainnet RPC URL, e.g. Helius).");
+  process.exit(1);
+}
 const STORE = "https://hirewire-mu.vercel.app";
 const LISTING = "7dvA6Q97SSSJPtx7jwE3xP8wXpUNmaVfzhJwwJvQmjV4";
 const REFERRER = "BB8CoUFLkmxyJmL5oDMWY5eoi5AWJTyN2ZhgHZXjQQC3";
