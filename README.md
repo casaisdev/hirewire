@@ -102,9 +102,12 @@ api: { baseUrl: "https://api.agenc.ag" },      // hosted mainnet read API
 
 Optional env (see `.env.example`):
 
-- `NEXT_PUBLIC_AGENC_RPC_URL`: your own mainnet RPC for the write path
-  (hires). Defaults to the public mainnet-beta endpoint, which is fine for
-  browsing but rate-limited for writes.
+- `AGENC_RPC_URL`: your own mainnet RPC (e.g. a Helius URL with its API
+  key). Server-side only: the browser reaches it through the same-origin
+  proxy `/api/rpc`, so the key never ships in the client bundle. Defaults to
+  the public mainnet-beta endpoint, which is fine for browsing but
+  rate-limited for writes. Do not put a keyed RPC URL in any `NEXT_PUBLIC_*`
+  variable: those are inlined into the browser JavaScript.
 
 ## Verification
 
